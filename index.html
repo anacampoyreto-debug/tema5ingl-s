@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 5 Pro 2 · Having an Influence</title>
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --ink:#1f2937;
+      --muted:#6b7280;
+      --primary:#7c3aed;
+      --primary-2:#a78bfa;
+      --accent:#ec4899;
+      --ok:#15803d;
+      --warn:#b45309;
+      --bad:#b91c1c;
+      --line:#e5e7eb;
+      --soft:#f3e8ff;
+      --soft2:#fce7f3;
+      --soft3:#eef2ff;
+      --shadow:0 12px 30px rgba(41,20,84,.10);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#faf7ff 0%,#f6f7fb 100%);color:var(--ink);line-height:1.55}
+    header{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;padding:34px 18px 24px;box-shadow:var(--shadow)}
+    .wrap{max-width:1280px;margin:0 auto}
+    h1{margin:0;font-size:clamp(2rem,4vw,3.2rem)}
+    .sub{max-width:920px;opacity:.96;margin-top:8px}
+    .pillbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:8px 12px;border-radius:999px;font-size:.92rem}
+
+    .topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .topbar .inner{max-width:1280px;margin:0 auto;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tabs button{background:#fff;color:var(--primary);border:1px solid #ddd6fe;box-shadow:none}
+    .tabs button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+    main{max-width:1280px;margin:22px auto;padding:0 16px 70px}
+    .dashboard{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-bottom:18px}
+    .stat{grid-column:span 3;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+    .stat .n{font-size:2rem;font-weight:800;color:#4c1d95}
+    .stat .s{color:var(--muted)}
+    .progress-card{grid-column:span 12;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+    .bar{height:16px;background:#ede9fe;border-radius:999px;overflow:hidden;border:1px solid #ddd6fe}
+    .bar>div{height:100%;width:0%;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .35s ease}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+    .screen{display:none}
+    .screen.active{display:block}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:18px}
+    .card h2{margin:0 0 8px;color:#4c1d95;font-size:1.7rem}
+    .card h3{margin:18px 0 8px;color:#6d28d9}
+    .lead{color:var(--muted)}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .mini{background:#fcfcff;border:1px solid var(--line);border-radius:16px;padding:14px}
+    .support{background:linear-gradient(180deg,var(--soft),#fff);border-left:6px solid var(--primary)}
+    .warning{background:#fff7ed;border-left:6px solid #fb923c}
+    .success{background:#f0fdf4;border-left:6px solid #22c55e}
+    .exercise{border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;background:#fff}
+    .exercise.done{outline:2px solid #86efac;background:#f0fdf4}
+    .exercise.wrong{outline:2px solid #fecaca;background:#fef2f2}
+    .wordbank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+    .wordbank span{background:#eef2ff;border:1px solid #c7d2fe;border-radius:999px;padding:6px 10px;font-size:.94rem}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{padding:6px 10px;border-radius:999px;background:#f3f4f6;border:1px solid var(--line);font-size:.9rem}
+    .checkline{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;margin:10px 0}
+    input[type="text"], textarea, select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #d1d5db;background:#fff;font-size:1rem}
+    textarea{min-height:100px;resize:vertical}
+    button{border:none;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--primary);color:#fff;box-shadow:0 6px 14px rgba(124,58,237,.18)}
+    button.secondary{background:#fff;color:var(--primary);border:1px solid #ddd6fe;box-shadow:none}
+    button.accent{background:var(--accent)}
+    button.small{padding:7px 11px;font-size:.92rem}
+    .feedback{font-weight:700;min-width:100px}
+    .ok{color:var(--ok)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+    .answer{margin-top:10px;padding:12px;border-radius:12px;background:#faf5ff;border:1px dashed #c4b5fd;display:none}
+    .table{width:100%;border-collapse:collapse;margin-top:8px}
+    .table th,.table td{border:1px solid var(--line);padding:10px;text-align:left}
+    .table th{background:#f5f3ff}
+    details{background:#fcfcff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
+    summary{cursor:pointer;font-weight:700;color:#5b21b6}
+    .footer-note{color:var(--muted);font-size:.92rem;margin-top:10px}
+    .floating{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:10px;z-index:120}
+    .floating button{border-radius:999px;padding:12px 16px}
+    .filter-on{outline:3px solid #f472b6}
+    .hiddenByFilter{display:none!important}
+    .section-badge{display:inline-block;background:var(--soft2);color:#9d174d;border-radius:999px;padding:5px 10px;font-size:.82rem;font-weight:700;margin-bottom:6px}
+    .list li{margin-bottom:8px}
+    .scorebox{display:flex;gap:8px;flex-wrap:wrap}
+    .scorepill{background:#111827;color:#fff;border-radius:999px;padding:7px 10px;font-size:.88rem}
+    @media (max-width:980px){
+      .stat{grid-column:span 6}
+      .two,.three{grid-template-columns:1fr}
+      .checkline{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      .stat{grid-column:span 12}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Unit 5 · Pro 2</h1>
+      <p class="sub">Versión mejorada para GitHub Pages con pantallas, contador de aciertos, barra de progreso, filtro <strong>solo fallos</strong>, actividades autocorregibles, speaking guiado y writing por bloques.</p>
+      <div class="pillbar">
+        <div class="pill">Modo app</div>
+        <div class="pill">Solo fallos</div>
+        <div class="pill">Progreso</div>
+        <div class="pill">Feedback inmediato</div>
+        <div class="pill">Apoyo visual</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="topbar">
+    <div class="inner">
+      <div class="tabs">
+        <button class="active" onclick="showScreen('home',this)">Inicio</button>
+        <button onclick="showScreen('vocab',this)">Vocabulary</button>
+        <button onclick="showScreen('reading',this)">Reading</button>
+        <button onclick="showScreen('grammar',this)">Grammar</button>
+        <button onclick="showScreen('writing',this)">Writing</button>
+        <button onclick="showScreen('review',this)">Review</button>
+      </div>
+      <div class="scorebox">
+        <div class="scorepill">Aciertos: <span id="hitsTop">0</span></div>
+        <div class="scorepill">Errores: <span id="missTop">0</span></div>
+        <div class="scorepill">Completado: <span id="doneTop">0</span>%</div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="dashboard">
+      <div class="stat"><div class="n" id="hits">0</div><div class="s">Aciertos</div></div>
+      <div class="stat"><div class="n" id="misses">0</div><div class="s">Errores</div></div>
+      <div class="stat"><div class="n" id="points">0</div><div class="s">Puntos</div></div>
+      <div class="stat"><div class="n" id="rank">Starter</div><div class="s">Nivel</div></div>
+      <div class="progress-card">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <strong>Barra de progreso</strong>
+          <span id="progressLabel">0% completado</span>
+        </div>
+        <div class="bar"><div id="progressBar"></div></div>
+        <div class="row" style="margin-top:12px">
+          <button class="secondary" id="wrongFilterBtn" onclick="toggleWrongMode()">Solo fallos: OFF</button>
+          <button class="secondary" onclick="resetStats()">Reiniciar progreso</button>
+          <button class="secondary" onclick="expandAllAnswers()">Ver todas las respuestas</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen active" id="home">
+      <div class="card">
+        <h2>Pantalla 1 · Ruta para empezar bien</h2>
+        <p class="lead">Esta unidad combina redes sociales, influencers, role models, challenges, modales y una biografía final. Para alumnado con poca base, lo inteligente es entrar por comprensión simple, repetir estructuras y luego producir.</p>
+        <div class="three">
+          <div class="mini support">
+            <div class="section-badge">Paso 1</div>
+            <h3>Entender</h3>
+            <p>Word + meaning + mini example. Nada de empezar escribiendo párrafos largos.</p>
+          </div>
+          <div class="mini warning">
+            <div class="section-badge">Paso 2</div>
+            <h3>Practicar</h3>
+            <p>Elegir, unir, completar y comprobar. Repetición con éxito rápido.</p>
+          </div>
+          <div class="mini success">
+            <div class="section-badge">Paso 3</div>
+            <h3>Producir</h3>
+            <p>Speaking y writing con frases modelo y andamiaje.</p>
+          </div>
+        </div>
+        <details open>
+          <summary>Qué he reforzado en esta Pro 2</summary>
+          <ul class="list">
+            <li>Contador de aciertos, errores y puntos.</li>
+            <li>Modo <strong>solo fallos</strong> para repasar lo que cuesta.</li>
+            <li>Pantallas tipo app para que no se vea todo de golpe.</li>
+            <li>Más actividades autocorregibles.</li>
+            <li>Speaking y writing guiados con modelos.</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2>Frases base del tema</h2>
+        <div class="wordbank">
+          <span>I think...</span>
+          <span>In my opinion...</span>
+          <span>He/She can...</span>
+          <span>You should...</span>
+          <span>He/She was born in...</span>
+          <span>He/She influenced...</span>
+          <span>He/She must be...</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="vocab">
+      <div class="card">
+        <h2>Pantalla 2 · Vocabulary</h2>
+        <p class="lead">Social media + challenges. Vocabulario esencial antes de pasar a los textos.</p>
+
+        <div class="exercise track" data-ex-id="ex1">
+          <h3>1. Social media match</h3>
+          <div class="wordbank">
+            <span>password</span><span>follower</span><span>upload</span><span>privacy</span><span>hack</span><span>subscribe</span>
+          </div>
+          <div class="checkline">
+            <div>A secret word to enter an account = <input type="text" id="sm1"></div>
+            <button class="small" onclick="checkText('sm1','password','fb1','ex1')">Comprobar</button>
+            <div id="fb1" class="feedback"></div>
+          </div>
+          <div class="checkline">
+            <div>A person who follows you online = <input type="text" id="sm2"></div>
+            <button class="small" onclick="checkText('sm2','follower','fb2','ex1')">Comprobar</button>
+            <div id="fb2" class="feedback"></div>
+          </div>
+          <div class="checkline">
+            <div>Put a photo or video on the internet = <input type="text" id="sm3"></div>
+            <button class="small" onclick="checkText('sm3','upload','fb3','ex1')">Comprobar</button>
+            <div id="fb3" class="feedback"></div>
+          </div>
+          <div class="checkline">
+            <div>Personal control of your account = <input type="text" id="sm4"></div>
+            <button class="small" onclick="checkText('sm4','privacy','fb4','ex1')">Comprobar</button>
+            <div id="fb4" class="feedback"></div>
+          </div>
+        </div>
+
+        <div class="exercise track" data-ex-id="ex2">
+          <h3>2. Choose the correct option</h3>
+          <div class="checkline">
+            <div>Someone entered my account without permission. I was...
+              <select id="sm5"><option value="">Choose</option><option>hacked</option><option>uploaded</option><option>released</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('sm5','hacked','fb5','ex2')">Comprobar</button>
+            <div id="fb5" class="feedback"></div>
+          </div>
+          <div class="checkline">
+            <div>My video got 20,000...
+              <select id="sm6"><option value="">Choose</option><option>views</option><option>profiles</option><option>passwords</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('sm6','views','fb6','ex2')">Comprobar</button>
+            <div id="fb6" class="feedback"></div>
+          </div>
+          <div class="checkline">
+            <div>I changed my... because someone knew it.
+              <select id="sm7"><option value="">Choose</option><option>comment</option><option>password</option><option>upload</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('sm7','password','fb7','ex2')">Comprobar</button>
+            <div id="fb7" class="feedback"></div>
+          </div>
+        </div>
+
+        <div class="exercise track" data-ex-id="ex3">
+          <h3>3. Challenges vocabulary</h3>
+          <div class="wordbank">
+            <span>anxiety</span><span>support</span><span>turn to</span><span>cope with</span><span>outcome</span>
+          </div>
+          <div class="checkline">
+            <div>I have exam ______ before tests. <input type="text" id="ch1"></div>
+            <button class="small" onclick="checkText('ch1','anxiety','fch1','ex3')">Comprobar</button>
+            <div id="fch1" class="feedback"></div>
+          </div>
+          <div class="checkline">
+            <div>Good friends ______ us when we feel bad. <input type="text" id="ch2"></div>
+            <button class="small" onclick="checkText('ch2','support','fch2','ex3')">Comprobar</button>
+            <div id="fch2" class="feedback"></div>
+          </div>
+          <div class="checkline">
+            <div>When I have a problem, I ______ my parents. <input type="text" id="ch3"></div>
+            <button class="small" onclick="checkText('ch3','turn to','fch3','ex3')">Comprobar</button>
+            <div id="fch3" class="feedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="reading">
+      <div class="card">
+        <h2>Pantalla 3 · Reading</h2>
+        <p class="lead">No hace falta traducir todo. Busca idea principal, problema y mensaje final.</p>
+
+        <div class="exercise track" data-ex-id="ex4">
+          <h3>4. Social media: Use It Well</h3>
+          <div class="checkline">
+            <div>The article says social media is only negative.
+              <select id="rd1"><option value="">Choose</option><option>true</option><option>false</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('rd1','false','frd1','ex4')">Comprobar</button>
+            <div id="frd1" class="feedback"></div>
+          </div>
+          <div class="checkline">
+            <div>Social media can help people learn about important topics.
+              <select id="rd2"><option value="">Choose</option><option>true</option><option>false</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('rd2','true','frd2','ex4')">Comprobar</button>
+            <div id="frd2" class="feedback"></div>
+          </div>
+          <div class="checkline">
+            <div>Lucy Edwards is an example of positive influence.
+              <select id="rd3"><option value="">Choose</option><option>true</option><option>false</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('rd3','true','frd3','ex4')">Comprobar</button>
+            <div id="frd3" class="feedback"></div>
+          </div>
+          <button class="secondary small" onclick="toggleAnswer('ans-r1')">Ver ideas clave</button>
+          <div class="answer" id="ans-r1">Social media can be dangerous, but it can also be useful and inspiring when people use it well.</div>
+        </div>
+
+        <div class="exercise track" data-ex-id="ex5">
+          <h3>5. Different kinds of role models</h3>
+          <div class="checkline">
+            <div>Role models in the text inspire others because of their...
+              <select id="rm1"><option value="">Choose</option><option>money</option><option>effort and achievements</option><option>clothes only</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('rm1','effort and achievements','frm1','ex5')">Comprobar</button>
+            <div id="frm1" class="feedback"></div>
+          </div>
+          <div class="checkline">
+            <div>“People should not see disability as a barrier” matches...
+              <select id="rm2"><option value="">Choose</option><option>a role model message</option><option>a social media password</option><option>a travel plan</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('rm2','a role model message','frm2','ex5')">Comprobar</button>
+            <div id="frm2" class="feedback"></div>
+          </div>
+          <div class="checkline">
+            <div>Choose the best summary.
+              <select id="rm3"><option value="">Choose</option><option>The text is about celebrities' favourite food.</option><option>The text presents people who influence others positively.</option><option>The text explains how to create an app.</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('rm3','The text presents people who influence others positively.','frm3','ex5')">Comprobar</button>
+            <div id="frm3" class="feedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="grammar">
+      <div class="card">
+        <h2>Pantalla 4 · Grammar</h2>
+        <div class="two">
+          <div class="mini support">
+            <h3>Modals</h3>
+            <ul class="list">
+              <li><strong>can</strong> = ability</li>
+              <li><strong>could</strong> = past ability / possibility</li>
+              <li><strong>may / might</strong> = possibility</li>
+              <li><strong>must</strong> = certainty / obligation</li>
+              <li><strong>can't</strong> = impossibility</li>
+              <li><strong>should</strong> = advice</li>
+            </ul>
+          </div>
+          <div class="mini warning">
+            <h3>Examples</h3>
+            <p>She <strong>must</strong> be tired.</p>
+            <p>He <strong>might</strong> come later.</p>
+            <p>They <strong>can't</strong> be at home.</p>
+            <p>You <strong>should</strong> ask for help.</p>
+          </div>
+        </div>
+
+        <div class="exercise track" data-ex-id="ex6">
+          <h3>6. Modals of deduction</h3>
+          <div class="checkline">
+            <div>She has revised for 10 hours. She ___ be tired.
+              <select id="g1"><option value="">Choose</option><option>must</option><option>can't</option><option>might</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('g1','must','fg1','ex6')">Comprobar</button>
+            <div id="fg1" class="feedback"></div>
+          </div>
+          <div class="checkline">
+            <div>I'm not sure. He ___ come later.
+              <select id="g2"><option value="">Choose</option><option>might</option><option>must</option><option>can't</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('g2','might','fg2','ex6')">Comprobar</button>
+            <div id="fg2" class="feedback"></div>
+          </div>
+          <div class="checkline">
+            <div>They are at school now. They ___ be at home.
+              <select id="g3"><option value="">Choose</option><option>can't</option><option>must</option><option>could</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('g3','can't','fg3','ex6')">Comprobar</button>
+            <div id="fg3" class="feedback"></div>
+          </div>
+        </div>
+
+        <div class="exercise track" data-ex-id="ex7">
+          <h3>7. Obligation, prohibition and advice</h3>
+          <div class="checkline">
+            <div>You ___ be respectful online.
+              <select id="ob1"><option value="">Choose</option><option>must</option><option>mustn't</option><option>can't</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('ob1','must','fob1','ex7')">Comprobar</button>
+            <div id="fob1" class="feedback"></div>
+          </div>
+          <div class="checkline">
+            <div>You ___ share your password with everyone.
+              <select id="ob2"><option value="">Choose</option><option>should</option><option>mustn't</option><option>have to</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('ob2','mustn't','fob2','ex7')">Comprobar</button>
+            <div id="fob2" class="feedback"></div>
+          </div>
+          <div class="checkline">
+            <div>I’m not ready now. I ___ decide today.
+              <select id="ob3"><option value="">Choose</option><option>don't have to</option><option>must</option><option>should</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('ob3',"don't have to",'fob3','ex7')">Comprobar</button>
+            <div id="fob3" class="feedback"></div>
+          </div>
+        </div>
+
+        <div class="exercise track" data-ex-id="ex8">
+          <h3>8. Asking for help</h3>
+          <div class="wordbank">
+            <span>Could you help me?</span><span>Would you mind helping me?</span><span>Can I ask you a favour?</span><span>Sure, I'd be glad to.</span>
+          </div>
+          <p>Write a mini dialogue.</p>
+          <textarea placeholder="A: Could you help me with...&#10;B: Sure, I'd be glad to."></textarea>
+          <button class="secondary small" onclick="toggleAnswer('ans-help')">Ver modelo</button>
+          <div class="answer" id="ans-help">A: Could you help me with this presentation?<br>B: Sure, I'd be glad to.<br>A: Thanks, I really appreciate it.</div>
+          <div class="chips"><div class="chip">No puntúa</div><div class="chip">Actividad de práctica</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="writing">
+      <div class="card">
+        <h2>Pantalla 5 · Writing</h2>
+        <p class="lead">Biografía guiada de una figura influyente.</p>
+
+        <div class="exercise track" data-ex-id="ex9">
+          <h3>9. Biography plan</h3>
+          <table class="table">
+            <tr><th>Question</th><th>Your notes</th></tr>
+            <tr><td>Who is the person?</td><td><input type="text"></td></tr>
+            <tr><td>When was he/she born?</td><td><input type="text"></td></tr>
+            <tr><td>What is he/she famous for?</td><td><input type="text"></td></tr>
+            <tr><td>What difficulties did he/she have?</td><td><input type="text"></td></tr>
+            <tr><td>How did he/she influence others?</td><td><input type="text"></td></tr>
+          </table>
+          <button class="secondary small" onclick="markManualDone('ex9')">Marcar como hecho</button>
+        </div>
+
+        <div class="exercise">
+          <h3>Paragraph frames</h3>
+          <div class="three">
+            <div class="mini"><strong>Paragraph 1</strong><br>Name + who the person is + why he/she is important.</div>
+            <div class="mini"><strong>Paragraph 2</strong><br>Date/place of birth + important facts + difficulties.</div>
+            <div class="mini"><strong>Paragraph 3</strong><br>Achievements + influence + conclusion.</div>
+          </div>
+          <button class="secondary small" onclick="toggleAnswer('bio-frames')">Ver estructuras útiles</button>
+          <div class="answer" id="bio-frames">He/She was born in...<br>He/She became famous because...<br>He/She had to...<br>He/She influenced many people by...<br>For this reason, he/she is an important role model.</div>
+        </div>
+
+        <div class="exercise">
+          <h3>Model text</h3>
+          <button class="secondary small" onclick="toggleAnswer('bio-model')">Ver modelo</button>
+          <div class="answer" id="bio-model">Marie Curie was an important scientist and role model. She was born in 1867 in Poland. She became famous because she discovered radium and polonium and did important research in radioactivity. She worked very hard and overcame many difficulties in a world dominated by men. She influenced many people because her work helped science and medicine. For this reason, Marie Curie is still an inspirational figure today.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="review">
+      <div class="card">
+        <h2>Pantalla 6 · Final Review</h2>
+
+        <div class="exercise track" data-ex-id="ex10">
+          <h3>10. Final quiz</h3>
+          <div class="checkline">
+            <div>“Follower” means...
+              <select id="fq1"><option value="">Choose</option><option>seguidor/a</option><option>contraseña</option><option>privacidad</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('fq1','seguidor/a','ffq1','ex10')">Comprobar</button>
+            <div id="ffq1" class="feedback"></div>
+          </div>
+          <div class="checkline">
+            <div>“You should ask for help” expresses...
+              <select id="fq2"><option value="">Choose</option><option>advice</option><option>prohibition</option><option>certainty</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('fq2','advice','ffq2','ex10')">Comprobar</button>
+            <div id="ffq2" class="feedback"></div>
+          </div>
+          <div class="checkline">
+            <div>“She must be tired” expresses...
+              <select id="fq3"><option value="">Choose</option><option>certainty/deduction</option><option>permission</option><option>past habit</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('fq3','certainty/deduction','ffq3','ex10')">Comprobar</button>
+            <div id="ffq3" class="feedback"></div>
+          </div>
+          <div class="checkline">
+            <div>In a biography, we usually include...
+              <select id="fq4"><option value="">Choose</option><option>important facts and achievements</option><option>only favourite food</option><option>random emojis</option></select>
+            </div>
+            <button class="small" onclick="checkSelect('fq4','important facts and achievements','ffq4','ex10')">Comprobar</button>
+            <div id="ffq4" class="feedback"></div>
+          </div>
+        </div>
+
+        <div class="exercise track" data-ex-id="ex11">
+          <h3>11. Speaking mission</h3>
+          <p>Speak for 30–60 seconds.</p>
+          <ul class="list">
+            <li>Describe a positive influencer.</li>
+            <li>Give advice to a student with exam anxiety.</li>
+            <li>Say why a famous person is a role model.</li>
+          </ul>
+          <button class="secondary small" onclick="toggleAnswer('speak-model')">Ver starters</button>
+          <div class="answer" id="speak-model">I want to talk about...<br>He/She is important because...<br>In my opinion...<br>Students should...<br>For this reason...</div>
+          <button class="secondary small" onclick="markManualDone('ex11')">Marcar speaking hecho</button>
+        </div>
+
+        <div class="exercise success">
+          <h3>Ranking</h3>
+          <p><strong>Starter</strong> · 0–29 pts | <strong>Rising</strong> · 30–59 pts | <strong>Strong</strong> · 60–89 pts | <strong>Influencer</strong> · 90+ pts</p>
+        </div>
+
+        <p class="footer-note">Guárdalo como <strong>index.html</strong>. En GitHub Pages quedará como una mini app. Después se le puede añadir audio, imágenes del tema, drag and drop o un modo examen bloqueado.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="floating">
+    <button class="accent" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Arriba</button>
+  </div>
+
+  <script>
+    const state = {
+      hits: 0,
+      misses: 0,
+      points: 0,
+      wrongMode: false,
+      completed: new Set(),
+      wrongExercises: new Set(),
+      totalExercises: 11
+    };
+
+    function showScreen(id, btn){
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+      if(btn) btn.classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function normalizeText(text){
+      return text.toLowerCase().trim().replace(/\s+/g,' ');
+    }
+
+    function updateRank(){
+      let rank = 'Starter';
+      if(state.points >= 90) rank = 'Influencer';
+      else if(state.points >= 60) rank = 'Strong';
+      else if(state.points >= 30) rank = 'Rising';
+      document.getElementById('rank').textContent = rank;
+    }
+
+    function updateStats(){
+      document.getElementById('hits').textContent = state.hits;
+      document.getElementById('misses').textContent = state.misses;
+      document.getElementById('points').textContent = state.points;
+      document.getElementById('hitsTop').textContent = state.hits;
+      document.getElementById('missTop').textContent = state.misses;
+      const pct = Math.round((state.completed.size / state.totalExercises) * 100);
+      document.getElementById('doneTop').textContent = pct;
+      document.getElementById('progressLabel').textContent = pct + '% completado';
+      document.getElementById('progressBar').style.width = pct + '%';
+      updateRank();
+      applyWrongFilter();
+    }
+
+    function markExercise(exId, correct){
+      const ex = document.querySelector(`[data-ex-id="${exId}"]`);
+      if(!ex) return;
+      if(correct){
+        ex.classList.add('done');
+        ex.classList.remove('wrong');
+        state.completed.add(exId);
+        state.wrongExercises.delete(exId);
+      } else {
+        ex.classList.add('wrong');
+        state.wrongExercises.add(exId);
+        if(!state.completed.has(exId)) ex.classList.remove('done');
+      }
+      updateStats();
+    }
+
+    function addHit(){ state.hits += 1; state.points += 10; updateStats(); }
+    function addMiss(){ state.misses += 1; state.points = Math.max(0, state.points - 2); updateStats(); }
+
+    function checkText(inputId, correct, feedbackId, exId){
+      const val = normalizeText(document.getElementById(inputId).value);
+      const fb = document.getElementById(feedbackId);
+      if(val === normalizeText(correct)){
+        fb.textContent = '✔ Correct';
+        fb.className = 'feedback ok';
+        addHit();
+        markExercise(exId, true);
+      } else {
+        fb.textContent = '✘ ' + correct;
+        fb.className = 'feedback bad';
+        addMiss();
+        markExercise(exId, false);
+      }
+    }
+
+    function checkSelect(selectId, correct, feedbackId, exId){
+      const val = document.getElementById(selectId).value;
+      const fb = document.getElementById(feedbackId);
+      if(val === correct){
+        fb.textContent = '✔ Correct';
+        fb.className = 'feedback ok';
+        addHit();
+        markExercise(exId, true);
+      } else {
+        fb.textContent = '✘ ' + correct;
+        fb.className = 'feedback bad';
+        addMiss();
+        markExercise(exId, false);
+      }
+    }
+
+    function toggleAnswer(id){
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function expandAllAnswers(){
+      document.querySelectorAll('.answer').forEach(el => el.style.display = 'block');
+    }
+
+    function markManualDone(exId){
+      state.completed.add(exId);
+      const ex = document.querySelector(`[data-ex-id="${exId}"]`);
+      if(ex){ ex.classList.add('done'); ex.classList.remove('wrong'); }
+      state.points += 5;
+      updateStats();
+    }
+
+    function toggleWrongMode(){
+      state.wrongMode = !state.wrongMode;
+      const btn = document.getElementById('wrongFilterBtn');
+      btn.textContent = 'Solo fallos: ' + (state.wrongMode ? 'ON' : 'OFF');
+      btn.classList.toggle('filter-on', state.wrongMode);
+      applyWrongFilter();
+    }
+
+    function applyWrongFilter(){
+      document.querySelectorAll('.track').forEach(ex => {
+        const id = ex.dataset.exId;
+        if(!state.wrongMode){
+          ex.classList.remove('hiddenByFilter');
+        } else {
+          if(state.wrongExercises.has(id)) ex.classList.remove('hiddenByFilter');
+          else ex.classList.add('hiddenByFilter');
+        }
+      });
+    }
+
+    function resetStats(){
+      state.hits = 0; state.misses = 0; state.points = 0; state.completed = new Set(); state.wrongExercises = new Set(); state.wrongMode = false;
+      document.querySelectorAll('.feedback').forEach(f => {f.textContent=''; f.className='feedback';});
+      document.querySelectorAll('.track').forEach(ex => ex.classList.remove('done','wrong','hiddenByFilter'));
+      document.querySelectorAll('input[type="text"], textarea').forEach(i => i.value = '');
+      document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+      document.querySelectorAll('.answer').forEach(a => a.style.display = 'none');
+      document.getElementById('wrongFilterBtn').textContent = 'Solo fallos: OFF';
+      document.getElementById('wrongFilterBtn').classList.remove('filter-on');
+      updateStats();
+    }
+
+    updateStats();
+  </script>
+</body>
+</html>
